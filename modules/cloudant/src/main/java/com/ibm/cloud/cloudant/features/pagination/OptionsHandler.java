@@ -1,5 +1,5 @@
 /**
- * © Copyright IBM Corporation 2025. All Rights Reserved.
+ * © Copyright IBM Corporation 2025, 2026. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -23,6 +23,7 @@ import java.util.function.Function;
 import com.ibm.cloud.cloudant.v1.model.PostAllDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostDesignDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostFindOptions;
+import com.ibm.cloud.cloudant.v1.model.PostIndexInfoOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionAllDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionFindOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionSearchOptions;
@@ -38,6 +39,8 @@ abstract class OptionsHandler<B, O> {
       new DesignDocsOptionsHandler();
   static final OptionsHandler<PostFindOptions.Builder, PostFindOptions> POST_FIND =
       new FindOptionsHandler();
+  static final OptionsHandler<PostIndexInfoOptions.Builder, PostIndexInfoOptions> POST_INDEX_INFO =
+      new IndexInfoOptionsHandler();
   static final OptionsHandler<PostPartitionAllDocsOptions.Builder, PostPartitionAllDocsOptions> POST_PARTITION_ALL_DOCS =
       new PartitionAllDocsOptionsHandler();
   static final OptionsHandler<PostPartitionFindOptions.Builder, PostPartitionFindOptions> POST_PARTITION_FIND =
@@ -107,6 +110,10 @@ abstract class OptionsHandler<B, O> {
 
   static final PostFindOptions duplicate(PostFindOptions opts) {
     return POST_FIND.copy(opts);
+  }
+
+  static final PostIndexInfoOptions duplicate(PostIndexInfoOptions opts) {
+    return POST_INDEX_INFO.copy(opts);
   }
 
   static final PostPartitionAllDocsOptions duplicate(PostPartitionAllDocsOptions opts) {
@@ -305,6 +312,44 @@ abstract class OptionsHandler<B, O> {
       if (optionIsPresent(options, this.skipGetter)) {
         return new PostFindOptions(builder) {
           PostFindOptions unsetOpts() {
+            this.skip = null;
+            return this;
+          }
+        }.unsetOpts().newBuilder();
+      }
+      return builder;
+    }
+
+  }
+
+  /* PostIndexInfo paginates using a bookmark, the value of which is supplied as the startKey of
+   * the next request. The key and keys options select specific design documents and return a
+   * single page, so they are not valid for pagination.
+   */
+  private static final class IndexInfoOptionsHandler
+      extends BookmarkOptionsHandler<PostIndexInfoOptions.Builder, PostIndexInfoOptions> {
+
+    private final Function<PostIndexInfoOptions, Long> skipGetter = PostIndexInfoOptions::skip;
+
+    private IndexInfoOptionsHandler() {
+      super(PostIndexInfoOptions.Builder::build, PostIndexInfoOptions::newBuilder,
+          PostIndexInfoOptions::limit, PostIndexInfoOptions.Builder::limit);
+    }
+
+    @Override
+    protected void validate(PostIndexInfoOptions options) {
+      validateOptionsAbsent(options, Collections.singletonMap("keys", PostIndexInfoOptions::keys));
+      validateOptionsAbsent(options, Collections.singletonMap("key", PostIndexInfoOptions::key),
+          "when using pagination. No need to paginate as 'key' returns a single result for an ID.");
+      super.validate(options);
+    }
+
+    @Override
+    PostIndexInfoOptions.Builder removeOptsForSubsequentPage(PostIndexInfoOptions options,
+        PostIndexInfoOptions.Builder builder) {
+      if (optionIsPresent(options, this.skipGetter)) {
+        return new PostIndexInfoOptions(builder) {
+          PostIndexInfoOptions unsetOpts() {
             this.skip = null;
             return this;
           }

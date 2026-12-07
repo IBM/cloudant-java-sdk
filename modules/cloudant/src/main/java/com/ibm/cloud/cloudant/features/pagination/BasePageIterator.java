@@ -1,5 +1,5 @@
 /**
- * © Copyright IBM Corporation 2025. All Rights Reserved.
+ * © Copyright IBM Corporation 2025, 2026. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -46,6 +46,11 @@ abstract class BasePageIterator<B, O, R, I> implements Iterator<List<I>> {
     return this.hasNext;
   }
 
+  // Default implementation for paginations that complete when there are fewer than a full page
+  protected boolean getHasNextFrom(R result, List<I> items, long pageSize) {
+    return !(items.size() < pageSize);
+  }
+
   @Override
   public List<I> next() {
     if (this.hasNext()) {
@@ -60,9 +65,8 @@ abstract class BasePageIterator<B, O, R, I> implements Iterator<List<I>> {
         nextRequestFunction().apply(this.client, this.nextPageOptionsRef.get());
     R result = request.execute().getResult();
     List<I> items = itemsGetter().apply(result);
-    if (items.size() < this.pageSize) {
-      this.hasNext = false;
-    } else {
+    this.hasNext = getHasNextFrom(result, items, this.pageSize);
+    if (this.hasNext) {
       O options = this.nextPageOptionsRef.get();
       B optionsBuilder = optsHandler.builderFromOptions(this.nextPageOptionsRef.get());
       setNextPageOptions(optionsBuilder, result);
