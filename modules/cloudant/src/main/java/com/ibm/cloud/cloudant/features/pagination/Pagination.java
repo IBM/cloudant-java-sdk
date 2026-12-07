@@ -1,5 +1,5 @@
 /**
- * © Copyright IBM Corporation 2025. All Rights Reserved.
+ * © Copyright IBM Corporation 2025, 2026. All Rights Reserved.
  *
  * Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with
  * the License. You may obtain a copy of the License at
@@ -24,9 +24,11 @@ import java.util.stream.StreamSupport;
 import com.ibm.cloud.cloudant.v1.Cloudant;
 import com.ibm.cloud.cloudant.v1.model.DocsResultRow;
 import com.ibm.cloud.cloudant.v1.model.Document;
+import com.ibm.cloud.cloudant.v1.model.IndexInfoResult;
 import com.ibm.cloud.cloudant.v1.model.PostAllDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostDesignDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostFindOptions;
+import com.ibm.cloud.cloudant.v1.model.PostIndexInfoOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionAllDocsOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionFindOptions;
 import com.ibm.cloud.cloudant.v1.model.PostPartitionSearchOptions;
@@ -292,6 +294,23 @@ public class Pagination<O, I> {
     OptionsHandler.POST_PARTITION_VIEW.validate(options);
     return new Pagination<PostPartitionViewOptions, ViewResultRow>(client,
         OptionsHandler.duplicate(options), ViewPartitionPageIterator::new);
+  }
+
+  /**
+   * Get a Pagination for the postIndexInfo operation. The returned pages always contain a single
+   * row with a single {@link IndexInfoResult}. That {@link IndexInfoResult} contains grouped lists
+   * for each index type. The configured limit parameter governs the number of design documents
+   * used to assemble each {@link IndexInfoResult}.
+   *
+   * @param client com.ibm.cloud.cloudant.v1.Cloudant instance to make page requests
+   * @param options com.ibm.cloud.cloudant.v1.model.PostIndexInfoOptions for the query
+   * @return a Pagination for the result of an index info query
+   */
+  public static Pagination<PostIndexInfoOptions, IndexInfoResult> newPagination(Cloudant client,
+      PostIndexInfoOptions options) {
+    OptionsHandler.POST_INDEX_INFO.validate(options);
+    return new Pagination<PostIndexInfoOptions, IndexInfoResult>(client,
+        OptionsHandler.duplicate(options), IndexInfoPageIterator::new);
   }
 
 }
