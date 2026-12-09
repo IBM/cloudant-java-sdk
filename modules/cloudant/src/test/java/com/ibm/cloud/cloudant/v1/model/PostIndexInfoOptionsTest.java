@@ -33,34 +33,24 @@ public class PostIndexInfoOptionsTest {
   public void testPostIndexInfoOptions() throws Throwable {
     PostIndexInfoOptions postIndexInfoOptionsModel = new PostIndexInfoOptions.Builder()
       .db("testString")
-      .attEncodingInfo(false)
-      .attachments(false)
-      .conflicts(false)
       .descending(false)
-      .includeDocs(false)
-      .inclusiveEnd(true)
-      .limit(Long.valueOf("0"))
-      .skip(Long.valueOf("0"))
-      .updateSeq(false)
       .endKey("testString")
+      .inclusiveEnd(true)
       .key("testString")
       .keys(java.util.Arrays.asList("testString"))
+      .limit(Long.valueOf("0"))
+      .skip(Long.valueOf("0"))
       .startKey("testString")
       .type(java.util.Arrays.asList("search"))
       .build();
     assertEquals(postIndexInfoOptionsModel.db(), "testString");
-    assertEquals(postIndexInfoOptionsModel.attEncodingInfo(), Boolean.valueOf(false));
-    assertEquals(postIndexInfoOptionsModel.attachments(), Boolean.valueOf(false));
-    assertEquals(postIndexInfoOptionsModel.conflicts(), Boolean.valueOf(false));
     assertEquals(postIndexInfoOptionsModel.descending(), Boolean.valueOf(false));
-    assertEquals(postIndexInfoOptionsModel.includeDocs(), Boolean.valueOf(false));
-    assertEquals(postIndexInfoOptionsModel.inclusiveEnd(), Boolean.valueOf(true));
-    assertEquals(postIndexInfoOptionsModel.limit(), Long.valueOf("0"));
-    assertEquals(postIndexInfoOptionsModel.skip(), Long.valueOf("0"));
-    assertEquals(postIndexInfoOptionsModel.updateSeq(), Boolean.valueOf(false));
     assertEquals(postIndexInfoOptionsModel.endKey(), "testString");
+    assertEquals(postIndexInfoOptionsModel.inclusiveEnd(), Boolean.valueOf(true));
     assertEquals(postIndexInfoOptionsModel.key(), "testString");
     assertEquals(postIndexInfoOptionsModel.keys(), java.util.Arrays.asList("testString"));
+    assertEquals(postIndexInfoOptionsModel.limit(), Long.valueOf("0"));
+    assertEquals(postIndexInfoOptionsModel.skip(), Long.valueOf("0"));
     assertEquals(postIndexInfoOptionsModel.startKey(), "testString");
     assertEquals(postIndexInfoOptionsModel.type(), java.util.Arrays.asList("search"));
   }
