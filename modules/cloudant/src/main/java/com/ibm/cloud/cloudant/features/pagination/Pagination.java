@@ -297,6 +297,8 @@ public class Pagination<O, I> {
   }
 
   /**
+   * Beta: This feature is currently in beta and its interface and behavior are subject to change.
+   *
    * Get a Pagination for the postIndexInfo operation. The returned pages always contain a single
    * row with a single {@link IndexInfoResult}. That {@link IndexInfoResult} contains grouped lists
    * for each index type. The configured limit parameter governs the number of design documents
