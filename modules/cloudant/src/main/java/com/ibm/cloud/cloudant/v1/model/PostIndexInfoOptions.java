@@ -31,18 +31,13 @@ public class PostIndexInfoOptions extends GenericModel {
   }
 
   protected String db;
-  protected Boolean attEncodingInfo;
-  protected Boolean attachments;
-  protected Boolean conflicts;
   protected Boolean descending;
-  protected Boolean includeDocs;
-  protected Boolean inclusiveEnd;
-  protected Long limit;
-  protected Long skip;
-  protected Boolean updateSeq;
   protected String endKey;
+  protected Boolean inclusiveEnd;
   protected String key;
   protected List<String> keys;
+  protected Long limit;
+  protected Long skip;
   protected String startKey;
   protected List<String> type;
 
@@ -51,18 +46,13 @@ public class PostIndexInfoOptions extends GenericModel {
    */
   public static class Builder {
     private String db;
-    private Boolean attEncodingInfo;
-    private Boolean attachments;
-    private Boolean conflicts;
     private Boolean descending;
-    private Boolean includeDocs;
-    private Boolean inclusiveEnd;
-    private Long limit;
-    private Long skip;
-    private Boolean updateSeq;
     private String endKey;
+    private Boolean inclusiveEnd;
     private String key;
     private List<String> keys;
+    private Long limit;
+    private Long skip;
     private String startKey;
     private List<String> type;
 
@@ -73,18 +63,13 @@ public class PostIndexInfoOptions extends GenericModel {
      */
     private Builder(PostIndexInfoOptions postIndexInfoOptions) {
       this.db = postIndexInfoOptions.db;
-      this.attEncodingInfo = postIndexInfoOptions.attEncodingInfo;
-      this.attachments = postIndexInfoOptions.attachments;
-      this.conflicts = postIndexInfoOptions.conflicts;
       this.descending = postIndexInfoOptions.descending;
-      this.includeDocs = postIndexInfoOptions.includeDocs;
-      this.inclusiveEnd = postIndexInfoOptions.inclusiveEnd;
-      this.limit = postIndexInfoOptions.limit;
-      this.skip = postIndexInfoOptions.skip;
-      this.updateSeq = postIndexInfoOptions.updateSeq;
       this.endKey = postIndexInfoOptions.endKey;
+      this.inclusiveEnd = postIndexInfoOptions.inclusiveEnd;
       this.key = postIndexInfoOptions.key;
       this.keys = postIndexInfoOptions.keys;
+      this.limit = postIndexInfoOptions.limit;
+      this.skip = postIndexInfoOptions.skip;
       this.startKey = postIndexInfoOptions.startKey;
       this.type = postIndexInfoOptions.type;
     }
@@ -157,39 +142,6 @@ public class PostIndexInfoOptions extends GenericModel {
     }
 
     /**
-     * Set the attEncodingInfo.
-     *
-     * @param attEncodingInfo the attEncodingInfo
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder attEncodingInfo(Boolean attEncodingInfo) {
-      this.attEncodingInfo = attEncodingInfo;
-      return this;
-    }
-
-    /**
-     * Set the attachments.
-     *
-     * @param attachments the attachments
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder attachments(Boolean attachments) {
-      this.attachments = attachments;
-      return this;
-    }
-
-    /**
-     * Set the conflicts.
-     *
-     * @param conflicts the conflicts
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder conflicts(Boolean conflicts) {
-      this.conflicts = conflicts;
-      return this;
-    }
-
-    /**
      * Set the descending.
      *
      * @param descending the descending
@@ -201,13 +153,13 @@ public class PostIndexInfoOptions extends GenericModel {
     }
 
     /**
-     * Set the includeDocs.
+     * Set the endKey.
      *
-     * @param includeDocs the includeDocs
+     * @param endKey the endKey
      * @return the PostIndexInfoOptions builder
      */
-    public Builder includeDocs(Boolean includeDocs) {
-      this.includeDocs = includeDocs;
+    public Builder endKey(String endKey) {
+      this.endKey = endKey;
       return this;
     }
 
@@ -219,50 +171,6 @@ public class PostIndexInfoOptions extends GenericModel {
      */
     public Builder inclusiveEnd(Boolean inclusiveEnd) {
       this.inclusiveEnd = inclusiveEnd;
-      return this;
-    }
-
-    /**
-     * Set the limit.
-     *
-     * @param limit the limit
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder limit(long limit) {
-      this.limit = limit;
-      return this;
-    }
-
-    /**
-     * Set the skip.
-     *
-     * @param skip the skip
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder skip(long skip) {
-      this.skip = skip;
-      return this;
-    }
-
-    /**
-     * Set the updateSeq.
-     *
-     * @param updateSeq the updateSeq
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder updateSeq(Boolean updateSeq) {
-      this.updateSeq = updateSeq;
-      return this;
-    }
-
-    /**
-     * Set the endKey.
-     *
-     * @param endKey the endKey
-     * @return the PostIndexInfoOptions builder
-     */
-    public Builder endKey(String endKey) {
-      this.endKey = endKey;
       return this;
     }
 
@@ -286,6 +194,28 @@ public class PostIndexInfoOptions extends GenericModel {
      */
     public Builder keys(List<String> keys) {
       this.keys = keys;
+      return this;
+    }
+
+    /**
+     * Set the limit.
+     *
+     * @param limit the limit
+     * @return the PostIndexInfoOptions builder
+     */
+    public Builder limit(long limit) {
+      this.limit = limit;
+      return this;
+    }
+
+    /**
+     * Set the skip.
+     *
+     * @param skip the skip
+     * @return the PostIndexInfoOptions builder
+     */
+    public Builder skip(long skip) {
+      this.skip = skip;
       return this;
     }
 
@@ -319,18 +249,13 @@ public class PostIndexInfoOptions extends GenericModel {
     com.ibm.cloud.sdk.core.util.Validator.notEmpty(builder.db,
       "db cannot be empty");
     db = builder.db;
-    attEncodingInfo = builder.attEncodingInfo;
-    attachments = builder.attachments;
-    conflicts = builder.conflicts;
     descending = builder.descending;
-    includeDocs = builder.includeDocs;
-    inclusiveEnd = builder.inclusiveEnd;
-    limit = builder.limit;
-    skip = builder.skip;
-    updateSeq = builder.updateSeq;
     endKey = builder.endKey;
+    inclusiveEnd = builder.inclusiveEnd;
     key = builder.key;
     keys = builder.keys;
+    limit = builder.limit;
+    skip = builder.skip;
     startKey = builder.startKey;
     type = builder.type;
   }
@@ -356,42 +281,6 @@ public class PostIndexInfoOptions extends GenericModel {
   }
 
   /**
-   * Gets the attEncodingInfo.
-   *
-   * Parameter to specify whether to include the encoding information for compressed attachments. This only applies when
-   * requesting documents in the response.
-   *
-   * @return the attEncodingInfo
-   */
-  public Boolean attEncodingInfo() {
-    return attEncodingInfo;
-  }
-
-  /**
-   * Gets the attachments.
-   *
-   * Parameter to specify whether to include attachment content in included document content or only the attachment
-   * metadata. This only applies when requesting documents in the response.
-   *
-   * @return the attachments
-   */
-  public Boolean attachments() {
-    return attachments;
-  }
-
-  /**
-   * Gets the conflicts.
-   *
-   * Parameter to specify whether to include a list of conflicted revisions in each returned document. This only applies
-   * when requesting documents in the response.
-   *
-   * @return the conflicts
-   */
-  public Boolean conflicts() {
-    return conflicts;
-  }
-
-  /**
    * Gets the descending.
    *
    * Parameter to specify whether to return the documents in descending by key order.
@@ -403,14 +292,14 @@ public class PostIndexInfoOptions extends GenericModel {
   }
 
   /**
-   * Gets the includeDocs.
+   * Gets the endKey.
    *
-   * Parameter to specify whether to include the full content of the documents in the response.
+   * Schema for a document ID.
    *
-   * @return the includeDocs
+   * @return the endKey
    */
-  public Boolean includeDocs() {
-    return includeDocs;
+  public String endKey() {
+    return endKey;
   }
 
   /**
@@ -422,51 +311,6 @@ public class PostIndexInfoOptions extends GenericModel {
    */
   public Boolean inclusiveEnd() {
     return inclusiveEnd;
-  }
-
-  /**
-   * Gets the limit.
-   *
-   * Parameter to specify the number of returned documents to limit the result to.
-   *
-   * @return the limit
-   */
-  public Long limit() {
-    return limit;
-  }
-
-  /**
-   * Gets the skip.
-   *
-   * Parameter to specify the number of records before starting to return the results.
-   *
-   * @return the skip
-   */
-  public Long skip() {
-    return skip;
-  }
-
-  /**
-   * Gets the updateSeq.
-   *
-   * Parameter to specify whether to include in the response an update_seq value indicating the sequence id of the
-   * database the view reflects.
-   *
-   * @return the updateSeq
-   */
-  public Boolean updateSeq() {
-    return updateSeq;
-  }
-
-  /**
-   * Gets the endKey.
-   *
-   * Schema for a document ID.
-   *
-   * @return the endKey
-   */
-  public String endKey() {
-    return endKey;
   }
 
   /**
@@ -489,6 +333,28 @@ public class PostIndexInfoOptions extends GenericModel {
    */
   public List<String> keys() {
     return keys;
+  }
+
+  /**
+   * Gets the limit.
+   *
+   * Parameter to specify the number of returned documents to limit the result to.
+   *
+   * @return the limit
+   */
+  public Long limit() {
+    return limit;
+  }
+
+  /**
+   * Gets the skip.
+   *
+   * Parameter to specify the number of records before starting to return the results.
+   *
+   * @return the skip
+   */
+  public Long skip() {
+    return skip;
   }
 
   /**

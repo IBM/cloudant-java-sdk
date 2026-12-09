@@ -257,13 +257,20 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve provisioned throughput capacity information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the configured throughput blocks.
+   *
    * View the amount of provisioned throughput capacity that is allocated to an IBM Cloudant instance and what is the
    * target provisioned throughput capacity.
    *
    * @param getCapacityThroughputInformationOptions the {@link GetCapacityThroughputInformationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CapacityThroughputInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CapacityThroughputInformation> getCapacityThroughputInformation(GetCapacityThroughputInformationOptions getCapacityThroughputInformationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getCapacityThroughputInformation");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/capacity/throughput"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getCapacityThroughputInformation");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -278,11 +285,17 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve provisioned throughput capacity information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the configured throughput blocks.
+   *
    * View the amount of provisioned throughput capacity that is allocated to an IBM Cloudant instance and what is the
    * target provisioned throughput capacity.
    *
    * @return a {@link ServiceCall} with a result of type {@link CapacityThroughputInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<CapacityThroughputInformation> getCapacityThroughputInformation() {
     return getCapacityThroughputInformation(null);
   }
@@ -290,13 +303,20 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Update the target provisioned throughput capacity.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to set the throughput blocks.
+   *
    * Sets the target provisioned throughput capacity for an IBM Cloudant instance. When target capacity is changed, the
    * current capacity asynchronously changes to meet the target capacity.
    *
    * @param putCapacityThroughputConfigurationOptions the {@link PutCapacityThroughputConfigurationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CapacityThroughputInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CapacityThroughputInformation> putCapacityThroughputConfiguration(PutCapacityThroughputConfigurationOptions putCapacityThroughputConfigurationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: putCapacityThroughputConfiguration");
     com.ibm.cloud.sdk.core.util.Validator.notNull(putCapacityThroughputConfigurationOptions,
       "putCapacityThroughputConfigurationOptions cannot be null");
     RequestBuilder builder = RequestBuilder.put(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/capacity/throughput"));
@@ -1912,12 +1932,19 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve activity tracking events information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view event types.
+   *
    * Check event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
    *
    * @param getActivityTrackerEventsOptions the {@link GetActivityTrackerEventsOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link ActivityTrackerEvents}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<ActivityTrackerEvents> getActivityTrackerEvents(GetActivityTrackerEventsOptions getActivityTrackerEventsOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getActivityTrackerEvents");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/activity_tracker/events"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getActivityTrackerEvents");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -1932,10 +1959,16 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve activity tracking events information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view event types.
+   *
    * Check event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
    *
    * @return a {@link ServiceCall} with a result of type {@link ActivityTrackerEvents}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<ActivityTrackerEvents> getActivityTrackerEvents() {
     return getActivityTrackerEvents(null);
   }
@@ -1943,12 +1976,19 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Modify activity tracking events configuration.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to configure event types.
+   *
    * Configure event types sent to IBM Cloud Activity Tracker Event Routing for the IBM Cloudant instance.
    *
    * @param postActivityTrackerEventsOptions the {@link PostActivityTrackerEventsOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link Ok}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<Ok> postActivityTrackerEvents(PostActivityTrackerEventsOptions postActivityTrackerEventsOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: postActivityTrackerEvents");
     com.ibm.cloud.sdk.core.util.Validator.notNull(postActivityTrackerEventsOptions,
       "postActivityTrackerEventsOptions cannot be null");
     RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/activity_tracker/events"));
@@ -1968,12 +2008,19 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve maximum allowed database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the database limit.
+   *
    * Retrieves the maximum number of databases currently allowed in the instance.
    *
    * @param getCapacityDatabasesInformationOptions the {@link GetCapacityDatabasesInformationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CapacityDatabasesInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CapacityDatabasesInformation> getCapacityDatabasesInformation(GetCapacityDatabasesInformationOptions getCapacityDatabasesInformationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getCapacityDatabasesInformation");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/capacity/databases"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getCapacityDatabasesInformation");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -1988,10 +2035,16 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve maximum allowed database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the database limit.
+   *
    * Retrieves the maximum number of databases currently allowed in the instance.
    *
    * @return a {@link ServiceCall} with a result of type {@link CapacityDatabasesInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<CapacityDatabasesInformation> getCapacityDatabasesInformation() {
     return getCapacityDatabasesInformation(null);
   }
@@ -1999,12 +2052,20 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve current database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * database count metrics.
+   *
    * Retrieves the current number of databases that exist in the instance.
    *
    * @param getCurrentDatabasesInformationOptions the {@link GetCurrentDatabasesInformationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CurrentDatabasesInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CurrentDatabasesInformation> getCurrentDatabasesInformation(GetCurrentDatabasesInformationOptions getCurrentDatabasesInformationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getCurrentDatabasesInformation");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/current/databases"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getCurrentDatabasesInformation");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -2019,10 +2080,17 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve current database count.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * database count metrics.
+   *
    * Retrieves the current number of databases that exist in the instance.
    *
    * @return a {@link ServiceCall} with a result of type {@link CurrentDatabasesInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<CurrentDatabasesInformation> getCurrentDatabasesInformation() {
     return getCurrentDatabasesInformation(null);
   }
@@ -2030,14 +2098,22 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve the current provisioned throughput capacity consumption.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * throughput consumption metrics.
+   *
    * View the current consumption of provisioned throughput capacity for an IBM Cloudant instance. The current
    * consumption shows the quantities of reads, writes, and global queries conducted against the instance for a given
    * second.
    *
    * @param getCurrentThroughputInformationOptions the {@link GetCurrentThroughputInformationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CurrentThroughputInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CurrentThroughputInformation> getCurrentThroughputInformation(GetCurrentThroughputInformationOptions getCurrentThroughputInformationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getCurrentThroughputInformation");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/current/throughput"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getCurrentThroughputInformation");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -2052,12 +2128,19 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve the current provisioned throughput capacity consumption.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the IBM Cloud Monitoring APIs. For
+   * example, use
+   * [Prometheus instant queries](/docs/monitoring?topic=monitoring-metrics_api#metrics-api-sample-prom) to retrieve
+   * throughput consumption metrics.
+   *
    * View the current consumption of provisioned throughput capacity for an IBM Cloudant instance. The current
    * consumption shows the quantities of reads, writes, and global queries conducted against the instance for a given
    * second.
    *
    * @return a {@link ServiceCall} with a result of type {@link CurrentThroughputInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<CurrentThroughputInformation> getCurrentThroughputInformation() {
     return getCurrentThroughputInformation(null);
   }
@@ -2158,41 +2241,26 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
     }
     builder.header("Accept", "application/json");
     final JsonObject contentJson = new JsonObject();
-    if (postIndexInfoOptions.attEncodingInfo() != null) {
-      contentJson.addProperty("att_encoding_info", postIndexInfoOptions.attEncodingInfo());
-    }
-    if (postIndexInfoOptions.attachments() != null) {
-      contentJson.addProperty("attachments", postIndexInfoOptions.attachments());
-    }
-    if (postIndexInfoOptions.conflicts() != null) {
-      contentJson.addProperty("conflicts", postIndexInfoOptions.conflicts());
-    }
     if (postIndexInfoOptions.descending() != null) {
       contentJson.addProperty("descending", postIndexInfoOptions.descending());
     }
-    if (postIndexInfoOptions.includeDocs() != null) {
-      contentJson.addProperty("include_docs", postIndexInfoOptions.includeDocs());
+    if (postIndexInfoOptions.endKey() != null) {
+      contentJson.addProperty("end_key", postIndexInfoOptions.endKey());
     }
     if (postIndexInfoOptions.inclusiveEnd() != null) {
       contentJson.addProperty("inclusive_end", postIndexInfoOptions.inclusiveEnd());
-    }
-    if (postIndexInfoOptions.limit() != null) {
-      contentJson.addProperty("limit", postIndexInfoOptions.limit());
-    }
-    if (postIndexInfoOptions.skip() != null) {
-      contentJson.addProperty("skip", postIndexInfoOptions.skip());
-    }
-    if (postIndexInfoOptions.updateSeq() != null) {
-      contentJson.addProperty("update_seq", postIndexInfoOptions.updateSeq());
-    }
-    if (postIndexInfoOptions.endKey() != null) {
-      contentJson.addProperty("end_key", postIndexInfoOptions.endKey());
     }
     if (postIndexInfoOptions.key() != null) {
       contentJson.addProperty("key", postIndexInfoOptions.key());
     }
     if (postIndexInfoOptions.keys() != null) {
       contentJson.add("keys", com.ibm.cloud.sdk.core.util.GsonSingleton.getGson().toJsonTree(postIndexInfoOptions.keys()));
+    }
+    if (postIndexInfoOptions.limit() != null) {
+      contentJson.addProperty("limit", postIndexInfoOptions.limit());
+    }
+    if (postIndexInfoOptions.skip() != null) {
+      contentJson.addProperty("skip", postIndexInfoOptions.skip());
     }
     if (postIndexInfoOptions.startKey() != null) {
       contentJson.addProperty("start_key", postIndexInfoOptions.startKey());
@@ -4091,14 +4159,19 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Generates API keys for apps or persons to enable database access.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use IAM authentication instead.
+   *
    * Generates API keys to enable database access for a person or application, but without creating a new IBM Cloudant
    * account for that person or application. An API key is a randomly generated username and password. The key is given
    * the wanted access permissions for a database.
    *
    * @param postApiKeysOptions the {@link PostApiKeysOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link ApiKeysResult}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<ApiKeysResult> postApiKeys(PostApiKeysOptions postApiKeysOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: postApiKeys");
     RequestBuilder builder = RequestBuilder.post(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/api_keys"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "postApiKeys");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -4113,18 +4186,24 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Generates API keys for apps or persons to enable database access.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use IAM authentication instead.
+   *
    * Generates API keys to enable database access for a person or application, but without creating a new IBM Cloudant
    * account for that person or application. An API key is a randomly generated username and password. The key is given
    * the wanted access permissions for a database.
    *
    * @return a {@link ServiceCall} with a result of type {@link ApiKeysResult}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<ApiKeysResult> postApiKeys() {
     return postApiKeys(null);
   }
 
   /**
    * Modify only Cloudant related database permissions.
+   *
+   * This API is available for Gen 1 instances only. For Gen 2 instances, use IAM authentication instead.
    *
    * Modify only Cloudant related permissions to database. Be careful: by removing an API key from the list, you remove
    * the API key from the list of users that have access to the database.
@@ -4137,8 +4216,11 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
    *
    * @param putCloudantSecurityConfigurationOptions the {@link PutCloudantSecurityConfigurationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link Ok}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<Ok> putCloudantSecurityConfiguration(PutCloudantSecurityConfigurationOptions putCloudantSecurityConfigurationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: putCloudantSecurityConfiguration");
     com.ibm.cloud.sdk.core.util.Validator.notNull(putCloudantSecurityConfigurationOptions,
       "putCloudantSecurityConfigurationOptions cannot be null");
     Map<String, String> pathParamsMap = new HashMap<String, String>();
@@ -4241,13 +4323,20 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve CORS configuration information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the CORS configuration.
+   *
    * Lists all Cross-origin resource sharing (CORS) configuration. CORS defines a way in which the browser and the
    * server interact to determine whether or not to allow the request.
    *
    * @param getCorsInformationOptions the {@link GetCorsInformationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link CorsInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<CorsInformation> getCorsInformation(GetCorsInformationOptions getCorsInformationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: getCorsInformation");
     RequestBuilder builder = RequestBuilder.get(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/config/cors"));
     Map<String, String> sdkHeaders = SdkCommon.getSdkHeaders("cloudant", "v1", "getCorsInformation");
     for (Entry<String, String> header : sdkHeaders.entrySet()) {
@@ -4262,11 +4351,17 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Retrieve CORS configuration information.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Get a resource instance`](/docs/apis/resource-controller/resource-controller#get-resource-instance) method to
+   * view the CORS configuration.
+   *
    * Lists all Cross-origin resource sharing (CORS) configuration. CORS defines a way in which the browser and the
    * server interact to determine whether or not to allow the request.
    *
    * @return a {@link ServiceCall} with a result of type {@link CorsInformation}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+  @Deprecated
   public ServiceCall<CorsInformation> getCorsInformation() {
     return getCorsInformation(null);
   }
@@ -4274,13 +4369,20 @@ public class Cloudant extends com.ibm.cloud.cloudant.internal.CloudantBaseServic
   /**
    * Modify CORS configuration.
    *
+   * This API is available only for Gen 1 instances. For Gen 2 instances, use the Resource Controller API
+   * [`Update a resource instance`](/docs/apis/resource-controller/resource-controller#update-resource-instance) method
+   * to set the CORS configuration.
+   *
    * Sets the CORS configuration. The configuration applies to all databases and all account level endpoints in your
    * account.
    *
    * @param putCorsConfigurationOptions the {@link PutCorsConfigurationOptions} containing the options for the call
    * @return a {@link ServiceCall} with a result of type {@link Ok}
+   * @deprecated this method is deprecated and may be removed in a future release
    */
+   @Deprecated
   public ServiceCall<Ok> putCorsConfiguration(PutCorsConfigurationOptions putCorsConfigurationOptions) {
+    LOGGER.warning("A deprecated operation has been invoked: putCorsConfiguration");
     com.ibm.cloud.sdk.core.util.Validator.notNull(putCorsConfigurationOptions,
       "putCorsConfigurationOptions cannot be null");
     RequestBuilder builder = RequestBuilder.put(RequestBuilder.resolveRequestUrl(getServiceUrl(), "/_api/v2/user/config/cors"));
