@@ -1,4 +1,4 @@
-# IBM Cloudant Java SDK Version 0.10.27 Detailed Documentation
+# IBM Cloudant Java SDK Version 0.10.28 Detailed Documentation
 
 ## Table of Contents
 
